@@ -1,0 +1,9 @@
+{
+  "appId": "com.arrowpuzzle.game",
+  "appName": "Arrow Puzzle",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  }
+}
