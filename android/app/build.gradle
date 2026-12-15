@@ -1,0 +1,29 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.flecha.puzzle'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.flecha.puzzle'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    sourceSets {
+        main.assets.srcDirs += "$buildDir/generated/gameAssets"
+    }
+}
+
+tasks.register('copyGameAssets', Copy) {
+    from(rootProject.projectDir.parentFile) {
+        include 'index.html', 'icon.svg'
+    }
+    into "$buildDir/generated/gameAssets"
+}
+
+tasks.named('preBuild').configure { dependsOn('copyGameAssets') }
